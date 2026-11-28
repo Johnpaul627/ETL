@@ -234,3 +234,56 @@ Extraction errors must be recorded and investigated before an affected batch is 
 Detailed problem scenarios and mitigation procedures will be documented under:
 
 `docs/extraction/problems-and-mitigation.md`
+---
+
+# Stage 2: Data Transformation (Lab 4)
+
+The Transformation Stage standardizes and validates
+the extracted CignalCare+ troubleshooting records.
+
+- Input records: 138
+- Transformed records: 138
+- Rejected records: 0
+- Canonical receiver models: 6
+- Validation checks: 24/24 PASS
+
+[Transformation Documentation](docs/transformation/README.md)
+
+---
+
+# Stage 3: Data Loading (Lab 5)
+
+The Loading Stage transfers the approved transformed
+dataset into a dedicated PostgreSQL warehouse.
+
+## Target Database
+
+- Database: cignalcare_warehouse
+- Schema: warehouse
+- Target table: troubleshoot_outcomes
+- Audit table: load_log
+- Processing method: Batch loading
+
+## Actual Loading Results
+
+| Metric | Result |
+|---|---:|
+| Records received | 138 |
+| Records inserted | 138 |
+| Records updated | 0 |
+| Records rejected | 0 |
+| Duplicate records | 0 |
+| Pre-load validation | PASS |
+| Post-load validation | PASS |
+| Load duration | 8.88 seconds |
+| Load status | SUCCESS |
+
+## Loading Documentation and Implementation
+
+- [Complete Lab 5 Documentation](docs/loading/README.md)
+- [Actual Execution Results](docs/loading/load-results.md)
+- [Loading Pipeline](pipeline/loading/load_s01.py)
+- [PostgreSQL Schema](pipeline/loading/schema.sql)
+- [Pipeline Instructions](pipeline/loading/README.md)
+- [Loading Tests](tests/test_loading.py)
+
