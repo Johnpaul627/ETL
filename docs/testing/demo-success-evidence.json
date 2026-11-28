@@ -1,0 +1,12 @@
+﻿{
+    "run_id":  "SQA-c4b0ee930e384c96a4b869a5a7516174",
+    "batch_id":  "SQA-DEMO-SUCCESS-V1",
+    "scenario":  "success",
+    "extraction":  "PASS",
+    "transformation":  "PASS",
+    "loading":  "PASS",
+    "status":  "SUCCESS",
+    "target_rows_before":  0,
+    "target_rows_after":  6,
+    "reason":  null
+}

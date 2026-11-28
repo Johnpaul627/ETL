@@ -1,0 +1,37 @@
+======================================================================
+CIGNALCARE+ ETL PIPELINE
+SOFTWARE QUALITY ASSURANCE - UNIT TESTING
+TEST SUITE: TRANSFORMATION
+EXECUTED: 2026-11-28 16:26:14
+======================================================================
+
+test_TR01_successful_transformation (test_transformation.TransformationTests.test_TR01_successful_transformation) ... ok
+test_TR02_missing_model_name (test_transformation.TransformationTests.test_TR02_missing_model_name) ... ok
+test_TR03_source_data_types_preserved (test_transformation.TransformationTests.test_TR03_source_data_types_preserved) ... ok
+test_TR04_model_name_standardization (test_transformation.TransformationTests.test_TR04_model_name_standardization) ... ok
+test_TR05_invalid_model_name (test_transformation.TransformationTests.test_TR05_invalid_model_name) ... ok
+test_TR06_duplicate_record_detection (test_transformation.TransformationTests.test_TR06_duplicate_record_detection) ... ok
+test_TR07_canonical_id_collision (test_transformation.TransformationTests.test_TR07_canonical_id_collision) ... ok
+test_TR08_record_reconciliation (test_transformation.TransformationTests.test_TR08_record_reconciliation) ... ok
+test_TR09_deterministic_canonical_id (test_transformation.TransformationTests.test_TR09_deterministic_canonical_id) ... ok
+test_TR10_source_data_preservation (test_transformation.TransformationTests.test_TR10_source_data_preservation) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.293s
+
+OK
+
+======================================================================
+FINAL TESTING SUMMARY
+======================================================================
+Total Tests          : 10
+Passed               : 10
+Failed               : 0
+Errors               : 0
+Skipped              : 0
+Expected Failures    : 0
+Unexpected Successes : 0
+Passing Rate         : 100.00%
+Execution Time       : 0.293 seconds
+Overall Status       : PASSED
+======================================================================

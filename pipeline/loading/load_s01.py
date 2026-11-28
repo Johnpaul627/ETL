@@ -43,58 +43,82 @@ def validate(raw, digest=DIGEST, expected_count=138):
         raise ValueError('Record count mismatch')
     return rows
 
-def main():
+def main(*, demo=None):
+    if demo is None:
+        return _run_load(
+            INPUT, BATCH, TRANSFORM, DIGEST, EXPECTED, None,
+            '2026-08-27T19:29:47.448000 to 2026-09-16T22:13:44.728000',
+            'cignalcare_warehouse', False
+        )
+
+    return _run_load(
+        Path(demo['input_file']),
+        demo['batch_id'],
+        demo['transformation_run_id'],
+        demo['digest'],
+        demo['expected_models'],
+        demo['expected_count'],
+        demo['batch_window'],
+        'cignalcare_warehouse_sqa',
+        True
+    )
+
+
+def _run_load(input_file, batch_id, transformation_run_id,
+              digest, expected_models, expected_count,
+              batch_window, target_database, demo):
     started = datetime.now(timezone.utc)
     run_id = 'LOAD-' + uuid4().hex
-    log = dict(run_id=run_id, transformation_run_id=TRANSFORM, batch_id=BATCH,
-               batch_window='2026-08-27T19:29:47.448000 to 2026-09-16T22:13:44.728000',
+    log = dict(run_id=run_id, transformation_run_id=transformation_run_id, batch_id=batch_id,
+               batch_window=batch_window,
                table_name='warehouse.troubleshoot_outcomes', load_type='INCREMENTAL_INSERT_ONLY',
                started_at=started.isoformat(), records_received=0, records_inserted=0,
                records_updated=0, records_rejected=0, status='FAILED', pre_load_result='NOT_RUN',
-               post_load_result='NOT_RUN', load_code_version='L05-v1.0.0', output_sha256=DIGEST)
-    state = ROOT / 'state' / 'loading'; state.mkdir(parents=True, exist_ok=True)
+               post_load_result='NOT_RUN', load_code_version='L05-v1.0.0', output_sha256=digest)
+    state = ROOT / 'state' / ('loading_demo' if demo else 'loading'); state.mkdir(parents=True, exist_ok=True)
     exit_code = 1
     try:
         from dotenv import load_dotenv
         import psycopg
         load_dotenv(ROOT / '.env')
-        raw = INPUT.read_bytes()
-        rows = validate(raw)
+        raw = input_file.read_bytes()
+        rows = validate(raw, digest, expected_count) if demo else validate(raw)
         log['records_received'] = len(rows)
-        if Counter(r[16] for r in rows) != EXPECTED:
+        if Counter(r[16] for r in rows) != expected_models:
             raise ValueError('Model distribution mismatch')
         if shutil.disk_usage(state).free < 10 * 1024 * 1024:
             raise ValueError('Local log storage below 10 MiB')
-        dsn = os.environ.get('WAREHOUSE_DATABASE_URL')
+        env_key = 'WAREHOUSE_DEMO_DATABASE_URL' if demo else 'WAREHOUSE_DATABASE_URL'
+        dsn = os.environ.get(env_key)
         if not dsn:
-            raise ValueError('WAREHOUSE_DATABASE_URL is not configured')
+            raise ValueError(env_key + ' is not configured')
         with psycopg.connect(dsn, connect_timeout=10) as conn:
             with conn.cursor() as cur:
                 cur.execute('SELECT current_database()')
-                if cur.fetchone()[0] != 'cignalcare_warehouse':
+                if cur.fetchone()[0] != target_database:
                     raise ValueError('Refusing to write outside dedicated warehouse database')
                 cur.execute("SET LOCAL statement_timeout = '60s'")
                 cur.execute('LOCK TABLE warehouse.load_log IN SHARE ROW EXCLUSIVE MODE')
-                cur.execute('SELECT output_sha256 FROM warehouse.load_log WHERE batch_id=%s', (BATCH,))
+                cur.execute('SELECT output_sha256 FROM warehouse.load_log WHERE batch_id=%s', (batch_id,))
                 previous = cur.fetchone()
-                cur.execute('SELECT ' + ','.join(COLS) + ' FROM warehouse.troubleshoot_outcomes WHERE batch_id=%s', (BATCH,))
+                cur.execute('SELECT ' + ','.join(COLS) + ' FROM warehouse.troubleshoot_outcomes WHERE batch_id=%s', (batch_id,))
                 existing = cur.fetchall()
                 log['pre_load_result'] = 'PASS'
                 if previous:
-                    if previous[0] != DIGEST or set(existing) != set(rows):
+                    if previous[0] != digest or set(existing) != set(rows):
                         raise ValueError('Existing batch differs from approved handover')
                     log.update(status='SKIPPED_ALREADY_LOADED', post_load_result='PASS', records_already_loaded=len(rows))
                 else:
                     if existing:
                         raise ValueError('Unlogged batch rows exist')
-                    cur.executemany('INSERT INTO warehouse.troubleshoot_outcomes (' + ','.join(COLS) + ',batch_id) VALUES (' + ','.join(['%s']*19) + ')', [r+(BATCH,) for r in rows])
-                    cur.execute('SELECT ' + ','.join(COLS) + ' FROM warehouse.troubleshoot_outcomes WHERE batch_id=%s', (BATCH,))
+                    cur.executemany('INSERT INTO warehouse.troubleshoot_outcomes (' + ','.join(COLS) + ',batch_id) VALUES (' + ','.join(['%s']*19) + ')', [r+(batch_id,) for r in rows])
+                    cur.execute('SELECT ' + ','.join(COLS) + ' FROM warehouse.troubleshoot_outcomes WHERE batch_id=%s', (batch_id,))
                     actual = cur.fetchall()
                     if len(actual) != len(rows) or set(actual) != set(rows):
                         raise ValueError('Post-load reconciliation failed')
                     log['post_load_result'] = 'PASS'
                     end = datetime.now(timezone.utc)
-                    cur.execute('INSERT INTO warehouse.load_log VALUES ('+','.join(['%s']*18)+')', (BATCH,run_id,TRANSFORM,log['batch_window'],log['table_name'],log['load_type'],started,end,(end-started).total_seconds(),len(rows),len(rows),0,0,'SUCCESS','PASS','PASS',log['load_code_version'],DIGEST))
+                    cur.execute('INSERT INTO warehouse.load_log VALUES ('+','.join(['%s']*18)+')', (batch_id,run_id,transformation_run_id,log['batch_window'],log['table_name'],log['load_type'],started,end,(end-started).total_seconds(),len(rows),len(rows),0,0,'SUCCESS','PASS','PASS',log['load_code_version'],digest))
         if log['status'] != 'SKIPPED_ALREADY_LOADED':
             log.update(status='SUCCESS', records_inserted=len(rows))
         exit_code = 0
