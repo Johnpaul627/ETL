@@ -1,0 +1,35 @@
+======================================================================
+CIGNALCARE+ ETL PIPELINE
+SOFTWARE QUALITY ASSURANCE - UNIT TESTING
+TEST SUITE: EXTRACTION
+EXECUTED: 2026-11-28 16:26:07
+======================================================================
+
+test_EX01_successful_data_retrieval (test_extraction.ExtractionTests.test_EX01_successful_data_retrieval) ... ok
+test_EX02_missing_required_id (test_extraction.ExtractionTests.test_EX02_missing_required_id) ... ok
+test_EX03_inconsistent_schema (test_extraction.ExtractionTests.test_EX03_inconsistent_schema) ... ok
+test_EX04_valid_complete_dataset (test_extraction.ExtractionTests.test_EX04_valid_complete_dataset) ... ok
+test_EX05_empty_required_dataset (test_extraction.ExtractionTests.test_EX05_empty_required_dataset) ... ok
+test_EX06_duplicate_primary_key (test_extraction.ExtractionTests.test_EX06_duplicate_primary_key) ... ok
+test_EX07_empty_incremental_extraction (test_extraction.ExtractionTests.test_EX07_empty_incremental_extraction) ... ok
+test_EX08_record_count_mismatch (test_extraction.ExtractionTests.test_EX08_record_count_mismatch) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.093s
+
+OK
+
+======================================================================
+FINAL TESTING SUMMARY
+======================================================================
+Total Tests          : 8
+Passed               : 8
+Failed               : 0
+Errors               : 0
+Skipped              : 0
+Expected Failures    : 0
+Unexpected Successes : 0
+Passing Rate         : 100.00%
+Execution Time       : 0.094 seconds
+Overall Status       : PASSED
+======================================================================

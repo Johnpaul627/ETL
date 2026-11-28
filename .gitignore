@@ -19,3 +19,6 @@ state/
 
 # Logs
 *.log
+
+# SQA generated outputs
+demo/output/

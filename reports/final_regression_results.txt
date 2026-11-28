@@ -1,0 +1,60 @@
+======================================================================
+CIGNALCARE+ ETL PIPELINE
+SOFTWARE QUALITY ASSURANCE - UNIT TESTING
+TEST SUITE: ALL
+EXECUTED: 2026-11-28 16:30:13
+======================================================================
+
+test_EX01_successful_data_retrieval (test_extraction.ExtractionTests.test_EX01_successful_data_retrieval) ... ok
+test_EX02_missing_required_id (test_extraction.ExtractionTests.test_EX02_missing_required_id) ... ok
+test_EX03_inconsistent_schema (test_extraction.ExtractionTests.test_EX03_inconsistent_schema) ... ok
+test_EX04_valid_complete_dataset (test_extraction.ExtractionTests.test_EX04_valid_complete_dataset) ... ok
+test_EX05_empty_required_dataset (test_extraction.ExtractionTests.test_EX05_empty_required_dataset) ... ok
+test_EX06_duplicate_primary_key (test_extraction.ExtractionTests.test_EX06_duplicate_primary_key) ... ok
+test_EX07_empty_incremental_extraction (test_extraction.ExtractionTests.test_EX07_empty_incremental_extraction) ... ok
+test_EX08_record_count_mismatch (test_extraction.ExtractionTests.test_EX08_record_count_mismatch) ... ok
+test_bad_hash (test_loading.LoadingTests.test_bad_hash) ... ok
+test_count (test_loading.LoadingTests.test_count) ... ok
+test_duplicate (test_loading.LoadingTests.test_duplicate) ... ok
+test_schema (test_loading.LoadingTests.test_schema) ... ok
+test_valid (test_loading.LoadingTests.test_valid) ... ok
+test_LD01_data_preparation (test_loading_sqa.LoadingSQATests.test_LD01_data_preparation) ... ok
+test_LD02_existing_records_skipped (test_loading_sqa.LoadingSQATests.test_LD02_existing_records_skipped) ... ok
+test_LD03_new_records_identified (test_loading_sqa.LoadingSQATests.test_LD03_new_records_identified) ... ok
+test_LD04_database_connection_failure (test_loading_sqa.LoadingSQATests.test_LD04_database_connection_failure) ... ok
+test_LD05_invalid_data_integrity (test_loading_sqa.LoadingSQATests.test_LD05_invalid_data_integrity) ... ok
+test_LD06_valid_loading_dataset (test_loading_sqa.LoadingSQATests.test_LD06_valid_loading_dataset) ... ok
+test_LD07_insertion_failure_rollback (test_loading_sqa.LoadingSQATests.test_LD07_insertion_failure_rollback) ... ok
+test_LD08_successful_database_insertion (test_loading_sqa.LoadingSQATests.test_LD08_successful_database_insertion) ... ok
+test_LD09_reconciliation_failure (test_loading_sqa.LoadingSQATests.test_LD09_reconciliation_failure) ... ok
+test_LD10_unlogged_existing_batch (test_loading_sqa.LoadingSQATests.test_LD10_unlogged_existing_batch) ... ok
+test_TR01_successful_transformation (test_transformation.TransformationTests.test_TR01_successful_transformation) ... ok
+test_TR02_missing_model_name (test_transformation.TransformationTests.test_TR02_missing_model_name) ... ok
+test_TR03_source_data_types_preserved (test_transformation.TransformationTests.test_TR03_source_data_types_preserved) ... ok
+test_TR04_model_name_standardization (test_transformation.TransformationTests.test_TR04_model_name_standardization) ... ok
+test_TR05_invalid_model_name (test_transformation.TransformationTests.test_TR05_invalid_model_name) ... ok
+test_TR06_duplicate_record_detection (test_transformation.TransformationTests.test_TR06_duplicate_record_detection) ... ok
+test_TR07_canonical_id_collision (test_transformation.TransformationTests.test_TR07_canonical_id_collision) ... ok
+test_TR08_record_reconciliation (test_transformation.TransformationTests.test_TR08_record_reconciliation) ... ok
+test_TR09_deterministic_canonical_id (test_transformation.TransformationTests.test_TR09_deterministic_canonical_id) ... ok
+test_TR10_source_data_preservation (test_transformation.TransformationTests.test_TR10_source_data_preservation) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 0.306s
+
+OK
+
+======================================================================
+FINAL TESTING SUMMARY
+======================================================================
+Total Tests          : 33
+Passed               : 33
+Failed               : 0
+Errors               : 0
+Skipped              : 0
+Expected Failures    : 0
+Unexpected Successes : 0
+Passing Rate         : 100.00%
+Execution Time       : 0.307 seconds
+Overall Status       : PASSED
+======================================================================

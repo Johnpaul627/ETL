@@ -1,0 +1,12 @@
+﻿{
+    "run_id":  "SQA-a9e01947affc4df4888494534b6c1f19",
+    "batch_id":  "SQA-DEMO-FAILED-V1",
+    "scenario":  "failed",
+    "extraction":  "PASS",
+    "transformation":  "FAIL",
+    "loading":  "BLOCKED",
+    "status":  "FAILED_AS_EXPECTED",
+    "target_rows_before":  0,
+    "target_rows_after":  0,
+    "reason":  "Canonical ID collision detected: \u0027Pace HD\u0027 and \u0027Pace-HD\u0027 both produce \u0027model_pace_hd\u0027."
+}

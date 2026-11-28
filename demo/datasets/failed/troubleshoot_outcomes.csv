@@ -1,0 +1,7 @@
+﻿id,user_id,location,model_id,model_name,issue_id,issue_label,outcome,created_at,session_id,support_mode,is_final,video_watched,steps_completed,total_steps,last_step_id
+00000000-0000-4000-8000-000000000001,9001,Balayan,model_1,  Pace  HD ,weak_signal,Weak / Pixelated Signal,resolved,2026-11-28T10:01:00,SQA-DEMO-001,full,1,0,4,4,final
+00000000-0000-4000-8000-000000000002,9002,Balayan,model_2,Pace-HD,weak_signal,Weak / Pixelated Signal,resolved,2026-11-28T10:02:00,SQA-DEMO-002,full,1,0,4,4,final
+00000000-0000-4000-8000-000000000003,9003,Balayan,model_3,Humax HD,weak_signal,Weak / Pixelated Signal,resolved,2026-11-28T10:03:00,SQA-DEMO-003,full,1,0,4,4,final
+00000000-0000-4000-8000-000000000004,9004,Balayan,model_4,  Humax  HD ,weak_signal,Weak / Pixelated Signal,resolved,2026-11-28T10:04:00,SQA-DEMO-004,full,1,0,4,4,final
+00000000-0000-4000-8000-000000000005,9005,Balayan,model_5,GIEC HD,weak_signal,Weak / Pixelated Signal,resolved,2026-11-28T10:05:00,SQA-DEMO-005,full,1,0,4,4,final
+00000000-0000-4000-8000-000000000006,9006,Balayan,model_6,GIEC HD,weak_signal,Weak / Pixelated Signal,resolved,2026-11-28T10:06:00,SQA-DEMO-006,full,1,0,4,4,final

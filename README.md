@@ -287,3 +287,48 @@ dataset into a dedicated PostgreSQL warehouse.
 - [Pipeline Instructions](pipeline/loading/README.md)
 - [Loading Tests](tests/test_loading.py)
 
+
+---
+
+# Software Quality Assurance - Final Project
+
+## Unit Testing Results
+
+| Test Suite | Passed | Failed |
+|---|---:|---:|
+| Extraction | 8 | 0 |
+| Transformation | 10 | 0 |
+| Loading | 15 | 0 |
+| Total | 33 | 0 |
+
+**Passing Rate: 100%**
+
+## ETL Dataset Demonstration
+
+| Scenario | Input | Loaded | Status |
+|---|---:|---:|---|
+| Success Dataset | 6 | 6 | SUCCESS |
+| Failed Dataset | 6 | 0 | FAILED AS EXPECTED |
+
+Target Storage: PostgreSQL
+
+## Execution Commands
+
+    python run_tests.py extraction
+    python run_tests.py transformation
+    python run_tests.py loading
+    python run_tests.py all
+
+    python demo_etl.py success
+    python demo_etl.py failed
+
+## SQA Documentation
+
+- [Final Testing Summary](docs/testing/final_testing_summary.md)
+- [Test Case Coverage Matrix](docs/testing/test_case_matrix.md)
+- [Dataset Demonstration Results](docs/testing/demo_results.md)
+- [Success Dataset Evidence](docs/testing/demo-success-evidence.json)
+- [Failed Dataset Evidence](docs/testing/demo-failed-evidence.json)
+- [Final Regression Report](reports/final_regression_results.txt)
+- [GitHub Actions Workflow](.github/workflows/unit-testing.yml)
+
